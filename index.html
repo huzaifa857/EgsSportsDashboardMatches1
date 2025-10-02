@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Date Of Match</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 40px;
+      background-color: #f9f9f9;
+    }
+
+    label {
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    select {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+
+    .answer-box {
+      margin-top: 30px;
+      padding: 20px;
+      background-color: #fff;
+      border-left: 4px solid #333;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      font-size: 16px;
+      max-width: 600px;
+    }
+  </style>
+</head>
+<body>
+
+  <label for="questionSelect">Choose a question:</label>
+  <br>
+  <select id="questionSelect" onchange="showAnswer()">
+    <option value="">-- Select an option --</option>
+    <option value="1">30/9/25</option>
+    <option value="2">29/9/25</option>
+    <option value="3">28/9/25</option>
+    <option value="4">27/9/25</option>
+    <option value="5">26/9/25</option>
+    <option value="6">25/9/25</option>
+    <option value="7">24/9/25</option>
+    <option value="8">23/9/25</option>
+    <option value="9">22/9/25</option>
+    <option value="10">21/9/25</option>
+  </select>
+
+  <div class="answer-box" id="answerBox">
+    <!-- Answer will appear here -->
+  </div>
+
+  <script>
+    function showAnswer() {
+      const select = document.getElementById("questionSelect");
+      const answerBox = document.getElementById("answerBox");
+      const value = select.value;
+
+      const answers = {
+        "1": "Winner Is Iqbal House.",
+        "2": "Winner Is Jinnah House.",
+        "3": "Winner Is Iqbal House.",
+        "4": "Winner Is Jinnah House.",
+        "5": "Winner Is Iqbal House.",
+        "6": "Winner Is Jinnah House.",
+        "7": "Winner Is Iqbal House..",
+        "8": "Winner Is Jinnah House.",
+        "9": "Winner Is Iqbal House.",
+        "10": "Winner Is Jinnah House."
+      };
+
+      // Show the answer or clear box
+      if (answers[value]) {
+        answerBox.textContent = answers[value];
+      } else {
+        answerBox.textContent = "";
+      }
+    }
+  </script>
+
+</body>
+</html>
